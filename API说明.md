@@ -1,12 +1,35 @@
-客户端节点可访问的API如下:
+客户端client节点可访问的API如下:
 
-## GET /api/ws/
+### GET /api/ws/
 
-## POST /api/transaction/transfer-money/
 
-## POST /api/transaction/submit/
 
-## GET /api/connections/
+### POST /api/transaction/submit/
+
+Body要求数据如下:
+```
+{
+    "result": {
+        "hash": 新建区块hash值,
+        "endorser": 背书节点id,
+        "signature": 签名结果,
+        "timestamp": 时间戳,
+        "mutation": [{
+            "hash": 交易变动哈希,
+            "account": 账户名,
+            "prev_account_state": 上一版本账户信息,
+            "next_account_state": 新账户信息
+        }]
+    }
+}
+```
+请求成功后, 将发送的新的区块信息保存在数据库中
+
+### POST /api/transaction/transfer-money/
+
+输出格式同'submit'的输入格式.
+
+### GET /api/connections/
 
 返回所有背书节点和排序节点的拓扑结构
 ```
@@ -20,7 +43,7 @@
 }
 ```
 
-## GET /api/{peer}/connections/
+### GET /api/{peer}/connections/
 
 返回`peer`节点的主动连接的节点
 ```
@@ -32,7 +55,7 @@
 }
 ```
 
-## GET /api/{peer}/accounts
+### GET /api/{peer}/accounts
 
 返回`peer`节点中存储的账户信息
 ```
@@ -47,7 +70,7 @@
 }
 ```
 
-## GET /api/{peer}/blockchains
+### GET /api/{peer}/blockchains
 
 返回`peer`节点中存储的区块信息
 ```
@@ -59,7 +82,7 @@
 }
 ```
 
-## GET /api/{peer}/blockchains/{number}
+### GET /api/{peer}/blockchains/{number}
 
 返回`peer`节点中第`number`个区块的详细信息
 ```
@@ -73,3 +96,17 @@
     }
 }
 ```
+
+如果节点为admin节点, 则还可以使用以下API发行新的部落币:
+
+### POST /api/transaction/make-money
+
+Body要求数据如下:
+```
+{
+    "endorser": 背书节点id,
+    "amount": 新发行部落币数
+}
+```
+
+背书节点返回新区块信息, 格式同submit api的Body格式
