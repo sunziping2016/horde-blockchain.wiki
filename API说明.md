@@ -63,6 +63,7 @@
 
 返回`peer`节点中第`number`个区块的详细信息
 ```
+{
     "result": {
         "hash": 区块的哈希值,
         "prev_hash": 上一个区块的哈希值, 
@@ -70,4 +71,5 @@
         "number": 区块编号,
         "transactions": 区块交易信息列表
     }
+}
 ```
